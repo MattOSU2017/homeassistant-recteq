@@ -170,6 +170,33 @@ DECK_BOSS_900_DPS = [
     (109, "binary_sensor", "probe_failure", "Temp Probe Failure (ER3)", {"device_class": "problem"}),
 ]
 
+# ── RT-1250 DP map (read-only) ─────────────────────────────────────────────
+# Product id pcxrbwousudyvl8t, which the RT-590 also reports. Layout from Tuya
+# Local's RT-1250 definition (make-all/tuya-local, issue 3481) and
+# zuidec/homeassistant-recteq PR 1. An RT-1250 owner's reading:
+#   {'1': True, '101': 180, '102': 180, '103': 55, '104': 177, '105': 177,
+#    '106': 0, '108': False, '109': False, '110': False, ...}
+# Power (1), setpoint (101), min feed (103) and calibration (106) are writable
+# on the grill. They are deliberately sensors here, so nothing in Home
+# Assistant can light, shut down or adjust it.
+
+RT1250_DPS = [
+    (1, "binary_sensor", "power", "Power", {}),
+    (101, "sensor", "setpoint", "Setpoint",
+     {"unit": "°F", "device_class": "temperature"}),
+    (102, "sensor", "pit_temp", "Pit Temp",
+     {"unit": "°F", "device_class": "temperature"}),
+    (103, "sensor", "min_feed", "Min Feed Rate", {}),
+    (104, "sensor", "probe_a", "Probe A",
+     {"unit": "°F", "device_class": "temperature", "zero_is_unplugged": True}),
+    (105, "sensor", "probe_b", "Probe B",
+     {"unit": "°F", "device_class": "temperature", "zero_is_unplugged": True}),
+    (106, "sensor", "calibration", "Temp Calibration", {"unit": "°F"}),
+    (108, "binary_sensor", "power_failure", "Power Failure (ER1)", {"device_class": "problem"}),
+    (109, "binary_sensor", "ignite_failure", "Ignition Failure (ER2)", {"device_class": "problem"}),
+    (110, "binary_sensor", "probe_failure", "Temp Probe Failure (ER3)", {"device_class": "problem"}),
+]
+
 # Product ID → DP map (cloud API tells us which model we're talking to).
 # When new RecTeq models surface, add their DUALFIRE_DPS-equivalent here.
 DUALFIRE_PRODUCT_ID = "q5utybemjsoh72nx"
@@ -177,6 +204,7 @@ PRODUCT_DP_MAPS = {
     DUALFIRE_PRODUCT_ID: DUALFIRE_DPS,       # DualFire 2000
     "fasfaumc9mykaws3": BULLSEYE_DELUXE_DPS,  # RT-B380X Bullseye Deluxe
     "js3ouva4uggbifzo": DECK_BOSS_900_DPS,    # Deck Boss 900, E-series 1300
+    "pcxrbwousudyvl8t": RT1250_DPS,           # RT-1250 (also RT-590), read-only
 }
 
 
